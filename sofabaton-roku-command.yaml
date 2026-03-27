@@ -1,0 +1,74 @@
+blueprint:
+  name: Sofabaton - Roku Command Handler
+  description: |
+    Trigger actions based on Sofabaton activities sent via roku_command events (app_id 1, 2, 3, 4...)
+    Perfect for controlling lights, shutters, scenes, etc. when pressing activity buttons on your Sofabaton remote.
+  domain: automation
+  input:
+    app1_action:
+      name: Action when APP1 is pressed
+      description: What to do when activity 1 is selected on Sofabaton
+      default: []
+      selector:
+        action: {}
+
+    app2_action:
+      name: Action when APP2 is pressed
+      description: What to do when activity 2 is selected
+      default: []
+      selector:
+        action: {}
+
+    app3_action:
+      name: Action when APP3 is pressed (e.g. Open Workshop Shutters)
+      description: What to do when activity 3 is selected
+      default: []
+      selector:
+        action: {}
+
+    app4_action:
+      name: Action when APP4 is pressed (e.g. Close Workshop Shutters)
+      description: What to do when activity 4 is selected
+      default: []
+      selector:
+        action: {}
+
+    app5_action:
+      name: Action when APP5 is pressed
+      description: Optional - add more if needed
+      default: []
+      selector:
+        action: {}
+
+trigger:
+  - platform: event
+    event_type: roku_command
+
+action:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.event.data.event.app_id | string == '1' }}"
+        sequence: !input app1_action
+
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.event.data.event.app_id | string == '2' }}"
+        sequence: !input app2_action
+
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.event.data.event.app_id | string == '3' }}"
+        sequence: !input app3_action
+
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.event.data.event.app_id | string == '4' }}"
+        sequence: !input app4_action
+
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.event.data.event.app_id | string == '5' }}"
+        sequence: !input app5_action
+
+mode: single
